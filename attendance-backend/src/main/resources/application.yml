@@ -1,0 +1,51 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: attendance-backend
+  datasource:
+    # SQLite 零配置：数据库文件自动生成在项目根目录 data/attendance.db
+    url: jdbc:sqlite:./data/attendance.db
+    driver-class-name: org.sqlite.JDBC
+    username: admin
+    password: password
+    hikari:
+      # SQLite 不支持 HikariCP 的某些默认参数
+      maximum-pool-size: 1
+      connection-timeout: 30000
+      pool-name: SQLitePool
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: true
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.example.attendance.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # SQLite 主键策略：AUTO 不支持，用 INPUT（代码里自己设）
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT 配置（正式部署必须换密钥）
+jwt:
+  secret: attendance-system-secret-key-change-in-production-2026
+  expire-hours: 12
+  header: Authorization
+  prefix: "Bearer "
+
+# 日志
+logging:
+  level:
+    com.example.attendance: debug
+    org.springframework.security: info

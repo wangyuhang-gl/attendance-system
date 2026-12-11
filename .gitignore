@@ -1,0 +1,12 @@
+﻿target/
+build/
+*.class
+node_modules/
+dist/
+*.db
+*.log
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.env
